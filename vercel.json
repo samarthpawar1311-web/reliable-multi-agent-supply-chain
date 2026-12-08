@@ -1,24 +1,15 @@
 {
   "version": 2,
-  "builds": [
-    {
-      "src": "api/index.py",
-      "use": "@vercel/python"
-    },
-    {
-      "src": "frontend/**",
-      "use": "@vercel/static"
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 30,
+      "excludeFiles": "{data/raw/**,data/processed/dataco/demand_features.csv,models/demand/*.joblib,models/risk/*.joblib,tests/**,database/seed_100_suppliers.sql,make_clean_zip.py,test_complete_platform.py}"
     }
-  ],
-  "routes": [
-    { "src": "/api/(.*)", "dest": "api/index.py" },
-    { "src": "/docs(.*)", "dest": "api/index.py" },
-    { "src": "/openapi.json", "dest": "api/index.py" },
-    { "src": "/redoc(.*)", "dest": "api/index.py" },
-    { "src": "/app/?$", "dest": "/frontend/index.html" },
-    { "src": "/app/(.*)", "dest": "/frontend/$1" },
-    { "src": "/$", "dest": "/frontend/index.html" },
-    { "src": "/(.*\\.(?:css|js|png|svg|ico|json))", "dest": "/frontend/$1" },
-    { "src": "/(.*)", "dest": "/frontend/index.html" }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api/index"
+    }
   ]
 }
