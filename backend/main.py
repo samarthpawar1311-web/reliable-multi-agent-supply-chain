@@ -4,7 +4,6 @@ from fastapi import FastAPI, HTTPException, Header, Depends, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, JSONResponse
-import mysql.connector
 import math
 
 from backend.config import conn, get_db_connection

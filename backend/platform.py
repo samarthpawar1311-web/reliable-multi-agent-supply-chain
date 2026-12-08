@@ -1,6 +1,5 @@
 from datetime import datetime, timedelta
 import secrets
-import mysql.connector
 from backend.security import hash_password
 
 from backend.config import conn, get_db_connection
