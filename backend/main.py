@@ -1554,5 +1554,6 @@ def serve_index():
         return FileResponse(str(index_file))
     return {"message": "Reliable Multi-Agent Supply Chain Platform", "version": "2.0.0"}
 
-app.mount("/app", StaticFiles(directory=str(frontend_dir), html=True), name="frontend_app")
-app.mount("/", StaticFiles(directory=str(frontend_dir), html=True), name="frontend_root")
+if frontend_dir.exists():
+    app.mount("/app", StaticFiles(directory=str(frontend_dir), html=True), name="frontend_app")
+    app.mount("/", StaticFiles(directory=str(frontend_dir), html=True), name="frontend_root")
