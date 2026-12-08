@@ -1,0 +1,29 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.log
+*.tmp
+*.zip
+
+# Large raw/training datasets & joblib models (serverless uses compact JSON/CSV fallbacks)
+data/raw/
+data/processed/dataco/dataco_clean.csv
+data/processed/dataco/demand_daily.csv
+data/processed/dataco/demand_daily_continuous.csv
+data/processed/dataco/demand_features.csv
+data/processed/dataco/risk_dataset*.csv
+data/processed/dataco/demand_split/
+data/processed/dataco/risk_split/
+models/demand/*.joblib
+models/risk/*.joblib
+
+# Local-only scripts & tests
+tests/
+test_complete_platform.py
+make_clean_zip.py
+database/seed_100_suppliers.sql
+database/migrate_to_supabase.py
+database/setup_db.py
