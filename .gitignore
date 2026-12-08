@@ -1,0 +1,36 @@
+# Python & Virtual Environments
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Logs, Temp & Archives
+*.log
+*.tmp
+*.zip
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+
+# Large intermediate training datasets & fallback model (reproducible via data/ and models/train_*.py)
+# Keeps runtime-required DataCoSupplyChainDataset.csv, demand_features.csv, and HistGradientBoosting models
+data/processed/dataco/dataco_clean.csv
+data/processed/dataco/demand_daily.csv
+data/processed/dataco/demand_daily_continuous.csv
+data/processed/dataco/risk_dataset.csv
+data/processed/dataco/risk_dataset_v2.csv
+data/processed/dataco/risk_dataset_v3.csv
+data/processed/dataco/demand_split/
+data/processed/dataco/risk_split/
+models/demand/random_forest_demand.joblib
