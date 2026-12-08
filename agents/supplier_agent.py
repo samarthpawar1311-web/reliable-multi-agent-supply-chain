@@ -590,25 +590,110 @@ class SupplierAgent:
         order_quantity,
         required_delivery_days
     ):
-
-        suppliers = (
-            self.get_active_suppliers()
-        )
+        """
+        Evaluate all active suppliers in a single aggregated SQL query
+        to eliminate N+1 database round-trips over remote/serverless links.
+        """
+        connection = self.connect()
+        cursor = connection.cursor(dictionary=True)
+        try:
+            cursor.execute(
+                """
+                SELECT
+                    s.supplier_id,
+                    s.supplier_name,
+                    s.location,
+                    s.reliability_score,
+                    s.average_lead_time,
+                    s.capacity,
+                    s.risk_score,
+                    s.status,
+                    COUNT(sp.performance_id) AS historical_records,
+                    AVG(sp.promised_days) AS average_promised_days,
+                    AVG(sp.actual_days) AS average_actual_days,
+                    AVG(sp.quality_score) AS average_quality_score,
+                    AVG(sp.delay_flag) AS avg_delay_flag,
+                    SUM(sp.promised_quantity) AS total_promised_quantity,
+                    SUM(sp.delivered_quantity) AS total_delivered_quantity
+                FROM suppliers s
+                LEFT JOIN supplier_performance sp ON sp.supplier_id = s.supplier_id
+                WHERE s.status = 'ACTIVE'
+                GROUP BY s.supplier_id, s.supplier_name, s.location, s.reliability_score,
+                         s.average_lead_time, s.capacity, s.risk_score, s.status
+                ORDER BY s.supplier_id
+                """
+            )
+            rows = cursor.fetchall()
+        finally:
+            cursor.close()
+            connection.close()
 
         results = []
+        for row in rows:
+            hist_cnt = int(row.get("historical_records") or 0)
+            avg_prom = round(float(row.get("average_promised_days") or 0.0), 2) if hist_cnt else 0.0
+            avg_act = round(float(row.get("average_actual_days") or 0.0), 2) if hist_cnt else 0.0
+            avg_qual = round(float(row.get("average_quality_score") or 0.0), 2) if hist_cnt else 0.0
+            delay_rate = round(float(row.get("avg_delay_flag") or 0.0) * 100.0, 2) if hist_cnt else 0.0
+            tot_prom_q = float(row.get("total_promised_quantity") or 0.0)
+            tot_deliv_q = float(row.get("total_delivered_quantity") or 0.0)
+            fulfill_rate = round((tot_deliv_q / tot_prom_q) * 100.0, 2) if tot_prom_q > 0 else 0.0
 
-        for supplier in suppliers:
+            performance_summary = {
+                "historical_records": hist_cnt,
+                "average_promised_days": avg_prom,
+                "average_actual_days": avg_act,
+                "average_quality_score": avg_qual,
+                "delay_rate": delay_rate,
+                "quantity_fulfillment_rate": fulfill_rate,
+            }
 
-            assessment = (
-                self.evaluate_supplier(
-                    supplier,
-                    order_quantity,
-                    required_delivery_days
-                )
+            capacity = int(row["capacity"] or 0)
+            capacity_available = order_quantity <= capacity
+            delivery_capable = avg_act <= required_delivery_days
+            risk = self.calculate_supplier_risk(
+                row,
+                performance_summary,
+                order_quantity,
+                required_delivery_days,
             )
+            feasible = capacity_available and delivery_capable
+
+            if not capacity_available:
+                recommendation = "Supplier capacity is insufficient for this order quantity."
+            elif not delivery_capable:
+                recommendation = "Historical delivery performance does not meet the required delivery time."
+            elif risk["supplier_risk_level"] == "HIGH":
+                recommendation = "High supplier risk. Consider negotiation or an alternative supplier."
+            elif risk["supplier_risk_level"] == "MEDIUM":
+                recommendation = "Moderate supplier risk. Additional monitoring or negotiation may be appropriate."
+            else:
+                recommendation = "Supplier appears feasible for the requested order."
 
             results.append(
-                assessment
+                {
+                    "supplier_id": row["supplier_id"],
+                    "supplier_name": row["supplier_name"],
+                    "location": row["location"],
+                    "reliability_score": float(row["reliability_score"] or 0),
+                    "configured_risk_score": float(row["risk_score"] or 0),
+                    "capacity": capacity,
+                    "average_lead_time": float(
+                        row.get("average_lead_time") or avg_act or 7.0
+                    ),
+                    "historical_records": hist_cnt,
+                    "average_promised_days": avg_prom,
+                    "average_actual_days": avg_act,
+                    "average_quality_score": avg_qual,
+                    "delay_rate": delay_rate,
+                    "quantity_fulfillment_rate": fulfill_rate,
+                    "capacity_available": capacity_available,
+                    "delivery_capable": delivery_capable,
+                    "feasible": feasible,
+                    "supplier_risk_score": risk["supplier_risk_score"],
+                    "supplier_risk_level": risk["supplier_risk_level"],
+                    "recommendation": recommendation,
+                }
             )
 
         return results
@@ -683,7 +768,8 @@ class SupplierAgent:
         order_quantity: int,
         required_delivery_days: int,
         target_budget: float = None,
-        top_n: int = 3
+        top_n: int = 3,
+        assessments: list = None,
     ):
         """
         AI Top Supplier Recommendation Engine for Customer.
@@ -695,7 +781,8 @@ class SupplierAgent:
         - Quality Score (10%)
         Returns ranked list of top suppliers with badges, scores, and plain-English rationales.
         """
-        assessments = self.evaluate_suppliers_for_order(order_quantity, required_delivery_days)
+        if assessments is None:
+            assessments = self.evaluate_suppliers_for_order(order_quantity, required_delivery_days)
         if not assessments:
             return []
 

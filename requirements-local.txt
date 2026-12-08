@@ -1,0 +1,4 @@
+-r requirements.txt
+mysql-connector-python>=9.1,<10
+scikit-learn>=1.5,<2
+joblib>=1.4,<2

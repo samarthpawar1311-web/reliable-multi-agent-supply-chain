@@ -1,8 +1,15 @@
+import gzip
+import json
+import math
 import sys
 from pathlib import Path
-import joblib
 import pandas as pd
 import numpy as np
+
+try:
+    import joblib
+except ImportError:
+    joblib = None
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
@@ -21,16 +28,34 @@ class DemandAgent:
         self.model_dir = PROJECT_ROOT / "models" / "demand"
         self.data_dir = PROJECT_ROOT / "data" / "processed" / "dataco"
 
-        # Load trained demand model
+        # Load trained demand model (joblib locally, lightweight JSON in serverless)
+        self._light_model = None
+        self.model = None
         model_path = self.model_dir / "hist_gradient_boosting_demand.joblib"
         if not model_path.exists():
             model_path = self.model_dir / "random_forest_demand.joblib"
-        
-        self.model = joblib.load(model_path)
-        self.model_name = "HistGradientBoostingRegressor" if "hist" in str(model_path).lower() else "RandomForestRegressor"
+        light_path = self.model_dir / "demand_model_light.json.gz"
 
-        # Load reference feature dataset
+        loaded_joblib = False
+        if joblib is not None and model_path.exists():
+            try:
+                self.model = joblib.load(model_path)
+                self.model_name = "HistGradientBoostingRegressor" if "hist" in str(model_path).lower() else "RandomForestRegressor"
+                loaded_joblib = True
+            except Exception:
+                self.model = None
+
+        if not loaded_joblib:
+            if not light_path.exists():
+                raise FileNotFoundError("Demand forecasting model artifacts not found.")
+            with gzip.open(light_path, "rt", encoding="utf-8") as f:
+                self._light_model = json.load(f)
+            self.model_name = "HistGradientBoostingRegressor"
+
+        # Load reference feature dataset (compact fallback for serverless)
         features_path = self.data_dir / "demand_features.csv"
+        if not features_path.exists():
+            features_path = self.data_dir / "demand_features_compact.csv"
         if features_path.exists():
             self.df_features = pd.read_csv(features_path)
             # Pre-group by product name (lowercase) for fast lookup
@@ -81,7 +106,31 @@ class DemandAgent:
                 }])
 
         try:
-            pred_daily = float(self.model.predict(matched_row)[0])
+            if self.model is not None:
+                pred_daily = float(self.model.predict(matched_row)[0])
+            else:
+                ohe_cats = self._light_model["ohe_product_card_ids"]
+                num_features = self._light_model["numeric_features"]
+                pcid = int(matched_row["Product Card Id"].iloc[0])
+                vec = [1.0 if c == pcid else 0.0 for c in ohe_cats] + [
+                    float(matched_row[nf].iloc[0]) for nf in num_features
+                ]
+                pred_val = self._light_model["baseline"]
+                for nodes in self._light_model["trees"]:
+                    idx = 0
+                    while True:
+                        node = nodes[idx]
+                        if node["leaf"]:
+                            pred_val += node["v"]
+                            break
+                        val = vec[node["f"]]
+                        if val is None or (isinstance(val, float) and math.isnan(val)):
+                            idx = node["l"] if node["m"] else node["r"]
+                        elif val <= node["t"]:
+                            idx = node["l"]
+                        else:
+                            idx = node["r"]
+                pred_daily = float(pred_val)
             pred_daily = max(1.0, round(pred_daily, 2))
         except Exception as e:
             print(f"Demand model prediction fallback due to: {e}")

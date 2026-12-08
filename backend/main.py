@@ -477,17 +477,32 @@ def create_request(req: ProcurementRequest, user=Depends(require_roles("CUSTOMER
             ),
         )
 
-        # Record delivery risk prediction for audit
+        c.commit()
+
+        # Record delivery risk prediction for audit (non-blocking after main commit)
         try:
             cur.execute(
                 """
-                INSERT INTO risk_predictions(order_id, risk_probability, risk_level, model_name)
-                VALUES(%s, %s, %s, 'HistGradientBoosting')
+                INSERT INTO risk_predictions(
+                    supplier_id, order_id, delay_probability, disruption_probability,
+                    overall_risk_score, risk_level
+                ) VALUES(%s, %s, %s, %s, %s, %s)
                 """,
-                (f"REQ-{request_id}", decision.get("delivery_risk_probability"), decision.get("delivery_risk_level")),
+                (
+                    selected_supplier_id,
+                    request_id,
+                    decision.get("delivery_risk_probability"),
+                    (decision.get("selected_supplier") or {}).get("supplier_risk_score"),
+                    decision.get("combined_risk"),
+                    decision.get("delivery_risk_level") or "MEDIUM",
+                ),
             )
+            c.commit()
         except Exception:
-            pass
+            try:
+                c.rollback()
+            except Exception:
+                pass
 
         # Log agent activity
         orchestrator.negotiation_agent.log_action(
@@ -496,7 +511,6 @@ def create_request(req: ProcurementRequest, user=Depends(require_roles("CUSTOMER
             {"negotiation_id": negotiation_id, "initial_price": initial_offer_price},
         )
 
-        c.commit()
         return {
             "request_id": request_id,
             "negotiation_id": negotiation_id,

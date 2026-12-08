@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 30,
+      "excludeFiles": "{data/raw/**,data/processed/dataco/demand_features.csv,models/demand/*.joblib,models/risk/*.joblib,tests/**,database/seed_100_suppliers.sql,make_clean_zip.py,test_complete_platform.py}"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api/index"
+    }
+  ]
+}

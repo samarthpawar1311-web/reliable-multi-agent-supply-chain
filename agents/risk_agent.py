@@ -1,6 +1,13 @@
+import gzip
+import json
+import math
 import pandas as pd
 from pathlib import Path
-import joblib
+
+try:
+    import joblib
+except ImportError:
+    joblib = None
 
 
 class RiskAgent:
@@ -28,31 +35,30 @@ class RiskAgent:
         )
 
         # =================================================
-        # LOAD MODEL
+        # LOAD MODEL (JOBLIB OR LIGHTWEIGHT SERVERLESS ARTIFACT)
         # =================================================
 
-        self.model = joblib.load(
-            model_dir
-            / "hist_gradient_boosting_risk_model.joblib"
-        )
+        self._light_model = None
+        joblib_model_path = model_dir / "hist_gradient_boosting_risk_model.joblib"
+        light_model_path = model_dir / "risk_model_light.json.gz"
 
-        # =================================================
-        # LOAD IMPUTER
-        # =================================================
+        use_joblib = joblib is not None and joblib_model_path.exists()
+        if use_joblib:
+            try:
+                self.model = joblib.load(joblib_model_path)
+                self.imputer = joblib.load(model_dir / "risk_imputer.joblib")
+                self.frequency_maps = joblib.load(model_dir / "risk_frequency_maps.joblib")
+            except Exception:
+                use_joblib = False
 
-        self.imputer = joblib.load(
-            model_dir
-            / "risk_imputer.joblib"
-        )
-
-        # =================================================
-        # LOAD FREQUENCY MAPS
-        # =================================================
-
-        self.frequency_maps = joblib.load(
-            model_dir
-            / "risk_frequency_maps.joblib"
-        )
+        if not use_joblib:
+            if not light_model_path.exists():
+                raise FileNotFoundError("Risk model artifacts not found.")
+            with gzip.open(light_model_path, "rt", encoding="utf-8") as f:
+                self._light_model = json.load(f)
+            self.model = None
+            self.imputer = None
+            self.frequency_maps = self._light_model["frequency_maps"]
 
         # =================================================
         # EXACT TRAINING FEATURES
@@ -270,11 +276,18 @@ class RiskAgent:
         # Imputation
         # -------------------------------------------------
 
-        X = self.imputer.transform(
-            df
-        )
+        if self.imputer is not None:
+            X = self.imputer.transform(df)
+            return X
 
-        return X
+        medians = self._light_model["imputer_medians"]
+        row_vals = df.iloc[0].tolist()
+        return [
+            [
+                medians[i] if (v is None or (isinstance(v, float) and math.isnan(v))) else float(v)
+                for i, v in enumerate(row_vals)
+            ]
+        ]
 
     # =====================================================
     # PREDICT RISK
@@ -290,10 +303,26 @@ class RiskAgent:
         # Probability
         # -------------------------------------------------
 
-        probability = (
-            self.model
-            .predict_proba(X)[0][1]
-        )
+        if self.model is not None:
+            probability = self.model.predict_proba(X)[0][1]
+        else:
+            row_vals = X[0]
+            raw_logit = self._light_model["baseline"]
+            for nodes in self._light_model["trees"]:
+                idx = 0
+                while True:
+                    node = nodes[idx]
+                    if node["leaf"]:
+                        raw_logit += node["v"]
+                        break
+                    val = row_vals[node["f"]]
+                    if val is None or (isinstance(val, float) and math.isnan(val)):
+                        idx = node["l"] if node["m"] else node["r"]
+                    elif val <= node["t"]:
+                        idx = node["l"]
+                    else:
+                        idx = node["r"]
+            probability = 1.0 / (1.0 + math.exp(-raw_logit))
 
         # -------------------------------------------------
         # Binary prediction

@@ -292,7 +292,8 @@ class DecisionAgent:
                 self.supplier_agent.recommend_top_suppliers_for_order(
                     order_quantity=order_quantity,
                     required_delivery_days=required_delivery_days,
-                    top_n=3
+                    top_n=3,
+                    assessments=supplier_results,
                 ),
 
             "requires_negotiation":

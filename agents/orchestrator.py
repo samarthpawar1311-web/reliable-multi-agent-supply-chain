@@ -87,6 +87,15 @@ class SupplyChainOrchestrator:
         )
 
         if not data_path.exists():
+            data_path = (
+                PROJECT_ROOT
+                / "data"
+                / "processed"
+                / "dataco"
+                / "dataco_vercel_sample.csv"
+            )
+
+        if not data_path.exists():
 
             raise FileNotFoundError(
                 f"DataCo dataset not found:\n{data_path}"
