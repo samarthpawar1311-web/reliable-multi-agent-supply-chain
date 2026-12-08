@@ -34,3 +34,6 @@ data/processed/dataco/risk_dataset_v3.csv
 data/processed/dataco/demand_split/
 data/processed/dataco/risk_split/
 models/demand/random_forest_demand.joblib
+
+.vercel
+.env*
