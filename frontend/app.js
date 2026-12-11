@@ -129,10 +129,10 @@ function renderShell() {
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button class="btn-sm" onclick="navigate('graphical_analysis')" style="background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #06b6d4 100%); border: 1px solid rgba(255,255,255,0.25); box-shadow: 0 0 15px rgba(99, 102, 241, 0.45); font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.42rem 0.95rem; cursor: pointer;">
+                    <button class="btn-sm" onclick="navigate('graphical_analysis')" style="background: linear-gradient(135deg, #12345A 0%, #3182CE 100%); color: #FFFFFF; border: 1px solid #0B2545; box-shadow: 0 3px 12px rgba(18, 52, 90, 0.25); font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.42rem 0.95rem; cursor: pointer;">
                         <span>📈</span>
                         <span>Graphical Analysis</span>
-                        <span style="background: #10b981; color: #022c22; font-size: 0.68rem; font-weight: 900; padding: 0.1rem 0.4rem; border-radius: 9999px;">PRO</span>
+                        <span style="background: #EAF4FC; color: #12345A; font-size: 0.68rem; font-weight: 900; padding: 0.1rem 0.4rem; border-radius: 9999px;">PRO</span>
                     </button>
                     <div class="user-badge">
                         <div class="user-info">
@@ -271,8 +271,8 @@ function safeRenderDualAxisChart(canvasEl, trends) {
                             type: 'bar',
                             label: 'Orders Processed',
                             data: orderCounts,
-                            backgroundColor: 'rgba(99, 102, 241, 0.45)',
-                            borderColor: '#6366f1',
+                            backgroundColor: 'rgba(49, 130, 206, 0.72)',
+                            borderColor: '#12345A',
                             borderWidth: 1.5,
                             borderRadius: 4,
                             yAxisID: 'y'
@@ -281,12 +281,12 @@ function safeRenderDualAxisChart(canvasEl, trends) {
                             type: 'line',
                             label: 'Revenue (₹)',
                             data: salesAmounts,
-                            borderColor: '#10b981',
-                            backgroundColor: 'rgba(16, 185, 129, 0.12)',
+                            borderColor: '#12345A',
+                            backgroundColor: 'rgba(18, 52, 90, 0.10)',
                             borderWidth: 2.5,
                             tension: 0.35,
                             fill: true,
-                            pointBackgroundColor: '#10b981',
+                            pointBackgroundColor: '#3182CE',
                             pointRadius: 3,
                             yAxisID: 'y1'
                         }
@@ -297,10 +297,12 @@ function safeRenderDualAxisChart(canvasEl, trends) {
                     maintainAspectRatio: false,
                     interaction: { mode: 'index', intersect: false },
                     plugins: {
-                        legend: { labels: { color: '#cbd5e1', font: { family: 'Inter', size: 11 } } },
+                        legend: { labels: { color: '#172B45', font: { family: 'Inter', size: 11 } } },
                         tooltip: {
-                            backgroundColor: 'rgba(15, 23, 42, 0.95)',
-                            borderColor: 'rgba(255, 255, 255, 0.15)',
+                            backgroundColor: '#0B2545',
+                            borderColor: '#5BA4E5',
+                            titleColor: '#D6EAF8',
+                            bodyColor: '#FFFFFF',
                             borderWidth: 1,
                             callbacks: {
                                 label: function(c) {
@@ -311,12 +313,12 @@ function safeRenderDualAxisChart(canvasEl, trends) {
                         }
                     },
                     scales: {
-                        x: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#94a3b8', font: { size: 10 } } },
+                        x: { grid: { color: 'rgba(18, 52, 90, 0.08)' }, ticks: { color: '#64748B', font: { size: 10 } } },
                         y: {
                             type: 'linear',
                             position: 'left',
-                            grid: { color: 'rgba(255, 255, 255, 0.05)' },
-                            ticks: { color: '#94a3b8', font: { size: 10 } },
+                            grid: { color: 'rgba(18, 52, 90, 0.08)' },
+                            ticks: { color: '#64748B', font: { size: 10 } },
                             title: { display: false }
                         },
                         y1: {
@@ -324,7 +326,7 @@ function safeRenderDualAxisChart(canvasEl, trends) {
                             position: 'right',
                             grid: { drawOnChartArea: false },
                             ticks: {
-                                color: '#94a3b8',
+                                color: '#64748B',
                                 font: { size: 10 },
                                 callback: v => '₹' + (v >= 1000000 ? (v / 1000000).toFixed(1) + 'M' : (v / 1000).toFixed(0) + 'k')
                             },
@@ -362,8 +364,8 @@ function safeRenderDonutChart(canvasEl, labels, values) {
                     labels: labels,
                     datasets: [{
                         data: values,
-                        backgroundColor: ['#10b981', '#06b6d4', '#3b82f6', '#f43f5e', '#f59e0b', '#8b5cf6'],
-                        borderColor: '#0f172a',
+                        backgroundColor: ['#12345A', '#3182CE', '#5BA4E5', '#B91C1C', '#B45309', '#157347'],
+                        borderColor: '#FFFFFF',
                         borderWidth: 2,
                         hoverOffset: 6
                     }]
@@ -373,9 +375,13 @@ function safeRenderDonutChart(canvasEl, labels, values) {
                     maintainAspectRatio: false,
                     cutout: '65%',
                     plugins: {
-                        legend: { position: 'bottom', labels: { color: '#cbd5e1', padding: 8, font: { family: 'Inter', size: 10 } } },
+                        legend: { position: 'bottom', labels: { color: '#172B45', padding: 8, font: { family: 'Inter', size: 10 } } },
                         tooltip: {
-                            backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                            backgroundColor: '#0B2545',
+                            borderColor: '#5BA4E5',
+                            titleColor: '#D6EAF8',
+                            bodyColor: '#FFFFFF',
+                            borderWidth: 1,
                             callbacks: {
                                 label: function(c) {
                                     const total = c.dataset.data.reduce((a, b) => a + Number(b), 0);
@@ -404,8 +410,8 @@ function renderSvgDualAxisFallback(canvasEl, trends) {
                 const heightPct = Math.round(((t.orders || 0) / maxOrders) * 100);
                 return `
                     <div style="flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end;" title="${t.month}: ${t.orders} orders, ₹${(t.sales||0).toLocaleString()}">
-                        <div style="width: 100%; height: ${Math.max(6, heightPct)}%; background: linear-gradient(180deg, #6366f1 0%, #4338ca 100%); border-radius: 3px;"></div>
-                        <span style="font-size: 8px; color: #94a3b8; margin-top: 4px; white-space: nowrap;">${(t.month || '').slice(-2)}</span>
+                        <div style="width: 100%; height: ${Math.max(6, heightPct)}%; background: linear-gradient(180deg, #3182CE 0%, #12345A 100%); border-radius: 3px;"></div>
+                        <span style="font-size: 8px; color: #64748B; margin-top: 4px; white-space: nowrap;">${(t.month || '').slice(-2)}</span>
                     </div>
                 `;
             }).join('')}
@@ -415,7 +421,7 @@ function renderSvgDualAxisFallback(canvasEl, trends) {
 
 function renderSvgDonutFallback(canvasEl, labels, values) {
     if (!canvasEl || !canvasEl.parentElement) return;
-    const colors = ['#10b981', '#06b6d4', '#3b82f6', '#f43f5e', '#f59e0b'];
+    const colors = ['#12345A', '#3182CE', '#5BA4E5', '#B91C1C', '#B45309'];
     const total = values.reduce((a, b) => a + Number(b), 0);
     const parent = canvasEl.parentElement;
     parent.innerHTML = `
@@ -426,10 +432,10 @@ function renderSvgDonutFallback(canvasEl, labels, values) {
                 return `
                     <div>
                         <div class="flex-between" style="font-size: 0.78rem; margin-bottom: 2px;">
-                            <span style="color: #cbd5e1;">${l}</span>
+                            <span style="color: #172B45;">${l}</span>
                             <b>${val.toLocaleString()} (${pct}%)</b>
                         </div>
-                        <div style="width: 100%; height: 6px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden;">
+                        <div style="width: 100%; height: 6px; background: #DCE7F1; border-radius: 3px; overflow: hidden;">
                             <div style="width: ${pct}%; height: 100%; background: ${colors[i % colors.length]}; border-radius: 3px;"></div>
                         </div>
                     </div>
@@ -495,15 +501,15 @@ function renderLanding() {
         <div style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3rem 1.5rem;">
             <div style="max-width: 1100px; width: 100%;">
                 <!-- Hero Header -->
-                <div style="text-align: center; margin-bottom: 2rem;">
-                    <div class="inline-flex items-center gap-2 mb-3" style="display: inline-flex; align-items: center; background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.4); padding: 0.35rem 1rem; border-radius: 9999px; box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);">
+                <div style="text-align: center; margin-bottom: 2rem; background: linear-gradient(135deg, #EAF4FC 0%, #D6EAF8 50%, #F5F9FD 100%); border: 1px solid #DCE7F1; border-radius: var(--radius-xl); padding: 2.25rem 2rem; box-shadow: var(--shadow-sm);">
+                    <div class="inline-flex items-center gap-2 mb-3" style="display: inline-flex; align-items: center; background: #FFFFFF; border: 1px solid #D6EAF8; padding: 0.35rem 1rem; border-radius: 9999px; box-shadow: 0 2px 10px rgba(49, 130, 206, 0.14);">
                         <span class="live-pulse-dot"></span>
-                        <span style="font-size: 0.78rem; font-weight: 800; color: #c7d2fe; letter-spacing: 0.06em; text-transform: uppercase;">AUTONOMOUS MULTI-AGENT SUPPLY CHAIN INTELLIGENCE</span>
+                        <span style="font-size: 0.78rem; font-weight: 800; color: #12345A; letter-spacing: 0.06em; text-transform: uppercase;">AUTONOMOUS MULTI-AGENT SUPPLY CHAIN INTELLIGENCE</span>
                     </div>
-                    <h1 style="font-size: 2.9rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.85rem; line-height: 1.15;">
-                        Industrial Risk Prediction & <span class="gradient-text">Intelligent Deal Negotiation</span>
+                    <h1 style="font-size: 2.9rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.85rem; line-height: 1.15; color: #0B2545;">
+                        Industrial Risk Prediction & <span class="gradient-text" style="background: linear-gradient(135deg, #3182CE 0%, #5BA4E5 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Intelligent Deal Negotiation</span>
                     </h1>
-                    <p class="muted" style="font-size: 1.12rem; max-width: 760px; margin: 0 auto; line-height: 1.6; color: #94a3b8;">
+                    <p class="muted" style="font-size: 1.12rem; max-width: 760px; margin: 0 auto; line-height: 1.6; color: #64748B;">
                         Trained on 180,519 DataCo industrial orders. 7 autonomous AI agents score supply chain delivery risk, benchmark 100 verified suppliers, and execute risk-aware two-sided deal negotiations.
                     </p>
                 </div>
@@ -515,15 +521,15 @@ function renderLanding() {
                         <span><b>180,519</b> Historical Orders Analyzed</span>
                     </div>
                     <div class="hero-telemetry-badge">
-                        <span class="dot" style="background: #10b981;"></span>
+                        <span class="dot" style="background: #157347;"></span>
                         <span><b>100</b> Verified Active Suppliers</span>
                     </div>
                     <div class="hero-telemetry-badge">
-                        <span class="dot" style="background: #0ea5e9;"></span>
+                        <span class="dot" style="background: #3182CE;"></span>
                         <span><b>7</b> Autonomous Specialized AI Agents</span>
                     </div>
                     <div class="hero-telemetry-badge">
-                        <span class="dot" style="background: #f59e0b;"></span>
+                        <span class="dot" style="background: #12345A;"></span>
                         <span><b>&lt;5ms</b> Real-Time ML Inference</span>
                     </div>
                 </div>
@@ -571,22 +577,22 @@ function renderLanding() {
                             
                             <div class="quick-login-grid" style="grid-template-columns: 1fr 1fr; gap: 0.85rem; margin-top: 1rem;">
                                 <div class="quick-login-btn" onclick="quickLogin('customer@demo.local', 'Customer@123')">
-                                    <span class="role-tag" style="background: rgba(14, 165, 233, 0.2); color: #7dd3fc;">BUYER</span>
+                                    <span class="role-tag" style="background: #EAF4FC; color: #12345A;">BUYER</span>
                                     <span class="account-name">🛒 Apex Buyer</span>
                                     <span class="account-email">customer@demo.local</span>
                                 </div>
                                 <div class="quick-login-btn" onclick="quickLogin('supplier1@demo.local', 'Supplier@123')">
-                                    <span class="role-tag" style="background: rgba(16, 185, 129, 0.2); color: #6ee7b7;">SUPPLIER #1</span>
+                                    <span class="role-tag" style="background: rgba(21, 115, 71, 0.14); color: #157347;">SUPPLIER #1</span>
                                     <span class="account-name">🏭 Supplier Alpha</span>
                                     <span class="account-email">Pune · 96% Rel · 7d</span>
                                 </div>
-                                <div class="quick-login-btn" onclick="quickLogin('supplier67@demo.local', 'Supplier@123')" style="border-color: rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.08);">
-                                    <span class="role-tag" style="background: rgba(245, 158, 11, 0.25); color: #fde68a;">SUPPLIER #67</span>
+                                <div class="quick-login-btn" onclick="quickLogin('supplier67@demo.local', 'Supplier@123')" style="border-color: #5BA4E5; background: #EAF4FC;">
+                                    <span class="role-tag" style="background: #D6EAF8; color: #0B2545;">SUPPLIER #67</span>
                                     <span class="account-name">🚀 Larsen Micro-Engines</span>
                                     <span class="account-email">Hazira · 98% Rel · 4.8d</span>
                                 </div>
                                 <div class="quick-login-btn" onclick="quickLogin('admin@demo.local', 'Admin@123')">
-                                    <span class="role-tag" style="background: rgba(139, 92, 246, 0.2); color: #c4b5fd;">ADMIN</span>
+                                    <span class="role-tag" style="background: #12345A; color: #FFFFFF;">ADMIN</span>
                                     <span class="account-name">🛡️ System Admin</span>
                                     <span class="account-email">admin@demo.local</span>
                                 </div>
@@ -661,20 +667,20 @@ async function renderCustomerDashboard() {
         <div class="card card-glow mb-4" style="padding: 1.75rem;">
             <div class="flex-between mb-3" style="flex-wrap: wrap; gap: 0.75rem;">
                 <div>
-                    <div class="inline-flex items-center gap-2 mb-1" style="display: inline-flex; align-items: center; background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.4); padding: 0.2rem 0.75rem; border-radius: 9999px;">
+                    <div class="inline-flex items-center gap-2 mb-1" style="display: inline-flex; align-items: center; background: #EAF4FC; border: 1px solid #D6EAF8; padding: 0.2rem 0.75rem; border-radius: 9999px;">
                         <span class="live-pulse-dot"></span>
-                        <span style="font-size: 0.72rem; font-weight: 800; color: #c7d2fe; letter-spacing: 0.05em; text-transform: uppercase;">EXECUTIVE ANALYTICS OVERVIEW</span>
+                        <span style="font-size: 0.72rem; font-weight: 800; color: #12345A; letter-spacing: 0.05em; text-transform: uppercase;">EXECUTIVE ANALYTICS OVERVIEW</span>
                     </div>
                     <h3 style="margin: 0; font-size: 1.25rem; font-weight: 800;">Procurement & Fulfillment Trajectory Graphs</h3>
                     <p class="muted" style="font-size: 0.82rem; margin-top: 0.2rem;">Live supply chain telemetry across orders, delivery punctuality, and partner performance.</p>
                 </div>
-                <button class="btn-sm" onclick="navigate('graphical_analysis')" style="background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #06b6d4 100%); font-weight: 700; padding: 0.6rem 1.2rem; box-shadow: 0 0 18px rgba(99, 102, 241, 0.4); cursor: pointer;">
+                <button class="btn-sm" onclick="navigate('graphical_analysis')" style="background: linear-gradient(135deg, #12345A 0%, #3182CE 100%); color: #FFFFFF; border: 1px solid #0B2545; font-weight: 700; padding: 0.6rem 1.2rem; box-shadow: 0 3px 12px rgba(18, 52, 90, 0.25); cursor: pointer;">
                     📈 Open Full Studio (100 Suppliers & Filters) →
                 </button>
             </div>
 
             <div class="grid grid-cols-2" style="gap: 1.5rem; margin-top: 1rem;">
-                <div style="background: rgba(10, 16, 31, 0.75); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem;">
+                <div style="background: #F5F9FD; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem;">
                     <div class="flex-between mb-2">
                         <span style="font-size: 0.9rem; font-weight: 700;">📊 Demand Volume & Gross Sales (₹)</span>
                         <span class="pill pill-sm info">Dual-Axis</span>
@@ -684,7 +690,7 @@ async function renderCustomerDashboard() {
                     </div>
                 </div>
 
-                <div style="background: rgba(10, 16, 31, 0.75); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem;">
+                <div style="background: #F5F9FD; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.25rem;">
                     <div class="flex-between mb-2">
                         <span style="font-size: 0.9rem; font-weight: 700;">🎯 Delivery Fulfillment & Risk Breakdown</span>
                         <span class="pill pill-sm success">Punctuality</span>
@@ -837,7 +843,7 @@ function renderNewProcurement(preset = null) {
                     </select>
                 </div>
 
-                <div id="product-inv-preview" class="card" style="background: rgba(30, 41, 59, 0.4); padding: 1rem; margin-bottom: 1.25rem;">
+                <div id="product-inv-preview" class="card" style="background: var(--bg-base); padding: 1rem; margin-bottom: 1.25rem;">
                     <div class="flex-between">
                         <span class="muted">Warehouse Inventory Status:</span>
                         <span id="inv-status-pill" class="pill pill-sm good">Checking...</span>
@@ -923,7 +929,7 @@ function renderAiAnalysisResults(a) {
             </div>
 
             <div class="grid grid-cols-3 mb-4">
-                <div class="card risk-card" style="background: rgba(30, 41, 59, 0.4); padding: 1rem;">
+                <div class="card risk-card" style="background: var(--bg-base); padding: 1rem;">
                     <span class="risk-title">Delivery Risk</span>
                     <div class="risk-circle ${a.delivery_risk_level?.toLowerCase() || 'medium'}">
                         <span class="risk-percent">${delRiskPct}%</span>
@@ -931,7 +937,7 @@ function renderAiAnalysisResults(a) {
                     <span class="pill pill-sm ${a.delivery_risk_level === 'HIGH' ? 'bad' : a.delivery_risk_level === 'LOW' ? 'good' : 'mid'}">${a.delivery_risk_level}</span>
                 </div>
 
-                <div class="card risk-card" style="background: rgba(30, 41, 59, 0.4); padding: 1rem;">
+                <div class="card risk-card" style="background: var(--bg-base); padding: 1rem;">
                     <span class="risk-title">Supplier Risk</span>
                     <div class="risk-circle ${Number(supRiskPct) >= 30 ? 'medium' : 'low'}">
                         <span class="risk-percent">${supRiskPct}%</span>
@@ -939,7 +945,7 @@ function renderAiAnalysisResults(a) {
                     <span class="pill pill-sm ${Number(supRiskPct) >= 30 ? 'mid' : 'good'}">${a.selected_supplier?.supplier_name || 'Auto'}</span>
                 </div>
 
-                <div class="card risk-card" style="background: rgba(30, 41, 59, 0.4); padding: 1rem;">
+                <div class="card risk-card" style="background: var(--bg-base); padding: 1rem;">
                     <span class="risk-title">Combined Risk</span>
                     <div class="risk-circle ${Number(combRiskPct) >= 50 ? 'high' : Number(combRiskPct) >= 30 ? 'medium' : 'low'}">
                         <span class="risk-percent">${combRiskPct}%</span>
@@ -950,7 +956,7 @@ function renderAiAnalysisResults(a) {
 
             <!-- Demand Forecasting & Inventory Insights -->
             <div class="grid grid-cols-2 mb-4">
-                <div class="card" style="background: rgba(30, 41, 59, 0.4); padding: 1rem;">
+                <div class="card" style="background: var(--bg-base); padding: 1rem;">
                     <div class="muted dim" style="font-weight:700; text-transform:uppercase;">Demand Forecast (ML)</div>
                     <div style="font-size: 1.2rem; font-weight: 700; margin: 0.3rem 0;">
                         ${a.demand_forecast?.predicted_daily_demand || '—'} units/day
@@ -959,7 +965,7 @@ function renderAiAnalysisResults(a) {
                     <span class="pill pill-sm info mt-4">${a.demand_forecast?.demand_volatility || 'STABLE'} VOLATILITY</span>
                 </div>
 
-                <div class="card" style="background: rgba(30, 41, 59, 0.4); padding: 1rem;">
+                <div class="card" style="background: var(--bg-base); padding: 1rem;">
                     <div class="muted dim" style="font-weight:700; text-transform:uppercase;">Inventory Feasibility</div>
                     <div style="font-size: 1.2rem; font-weight: 700; margin: 0.3rem 0;">
                         ${a.inventory_status?.can_fulfill_from_stock ? '✅ Available' : '⚠️ Shortfall: ' + (a.inventory_status?.shortfall || 0)}
@@ -994,7 +1000,7 @@ function renderSupplierComparisonTable(suppliers, topRecs = []) {
             <div class="ai-recommendations-banner mb-4">
                 <div class="flex-between mb-3">
                     <div>
-                        <h3 style="color: #c7d2fe; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                        <h3 style="color: #12345A; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
                             <span>🤖</span> AI Top Supplier Recommendations for this Order
                         </h3>
                         <p class="muted" style="font-size: 0.85rem;">
@@ -1006,13 +1012,13 @@ function renderSupplierComparisonTable(suppliers, topRecs = []) {
 
                 <div class="grid grid-cols-3" style="gap: 1rem;">
                     ${topRecs.map((rec, idx) => `
-                        <div class="card" style="background: rgba(15, 23, 42, 0.85); border: 1px solid ${idx === 0 ? 'rgba(99, 102, 241, 0.7)' : 'rgba(255, 255, 255, 0.08)'}; padding: 1.15rem; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div class="card" style="background: #FFFFFF; border: 1px solid ${idx === 0 ? '#3182CE' : '#DCE7F1'}; padding: 1.15rem; display: flex; flex-direction: column; justify-content: space-between;">
                             <div>
                                 <div class="flex-between mb-2">
                                     <span class="recommendation-badge ${idx === 0 ? 'badge-top-fit' : ''}">
                                         ${esc(rec.recommendation_badge || 'Recommended Match')}
                                     </span>
-                                    <b style="font-size: 1.15rem; color: #6ee7b7;">${rec.ai_fit_score}<span style="font-size: 0.75rem; color: var(--text-muted);">/100</span></b>
+                                    <b style="font-size: 1.15rem; color: #157347;">${rec.ai_fit_score}<span style="font-size: 0.75rem; color: var(--text-muted);">/100</span></b>
                                 </div>
                                 <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 0.25rem;">
                                     ${esc(rec.supplier_name)}
@@ -1026,18 +1032,18 @@ function renderSupplierComparisonTable(suppliers, topRecs = []) {
                                 </div>
 
                                 <div class="grid grid-cols-3" style="gap: 0.4rem; font-size: 0.78rem; text-align: center; margin-bottom: 0.75rem;">
-                                    <div style="background: rgba(30, 41, 59, 0.6); padding: 0.35rem; border-radius: 4px;">
+                                    <div style="background: #EAF4FC; padding: 0.35rem; border-radius: 4px;">
                                         <span class="dim">Reliability</span><br><b>${rec.reliability_score}%</b>
                                     </div>
-                                    <div style="background: rgba(30, 41, 59, 0.6); padding: 0.35rem; border-radius: 4px;">
+                                    <div style="background: #EAF4FC; padding: 0.35rem; border-radius: 4px;">
                                         <span class="dim">Lead Time</span><br><b>${rec.average_lead_time}d</b>
                                     </div>
-                                    <div style="background: rgba(30, 41, 59, 0.6); padding: 0.35rem; border-radius: 4px;">
+                                    <div style="background: #EAF4FC; padding: 0.35rem; border-radius: 4px;">
                                         <span class="dim">Risk</span><br><b>${(Number(rec.supplier_risk_score)*100).toFixed(0)}%</b>
                                     </div>
                                 </div>
 
-                                <p style="font-size: 0.82rem; color: #cbd5e1; line-height: 1.45; margin-bottom: 0.85rem;">
+                                <p style="font-size: 0.82rem; color: #64748B; line-height: 1.45; margin-bottom: 0.85rem;">
                                     ${esc(rec.ai_rationale)}
                                 </p>
                             </div>
@@ -1274,13 +1280,13 @@ async function renderNegotiationPage(requestId) {
                                     ` : ''}
 
                                     ${o.reason ? `
-                                        <div style="margin-top: 0.6rem; font-size: 0.88rem; color: #fca5a5;">
+                                        <div style="margin-top: 0.6rem; font-size: 0.88rem; color: #B91C1C;">
                                             <b>Note:</b> ${esc(o.reason)}
                                         </div>
                                     ` : ''}
 
                                     ${o.ai_recommendation ? `
-                                        <div class="dim" style="margin-top: 0.4rem; color: #a5b4fc;">
+                                        <div class="dim" style="margin-top: 0.4rem; color: #3182CE;">
                                             🤖 AI Evaluation: ${esc(o.ai_recommendation)}
                                         </div>
                                     ` : ''}
@@ -1292,7 +1298,7 @@ async function renderNegotiationPage(requestId) {
 
                 <!-- Action Controls (Only active when it's this user's turn) -->
                 ${canAct ? `
-                    <div class="card mt-6 card-glow" style="background: rgba(30, 41, 59, 0.75);">
+                    <div class="card mt-6 card-glow" style="background: var(--bg-surface);">
                         <h3 class="mb-4">Your Action (${currentUser.role})</h3>
                         
                         <div class="form-grid">
@@ -1328,7 +1334,7 @@ async function renderNegotiationPage(requestId) {
                         </div>
                     </div>
                 ` : `
-                    <div class="card mt-4" style="background: rgba(30, 41, 59, 0.3); text-align: center; padding: 1.5rem;">
+                    <div class="card mt-4" style="background: var(--bg-surface); text-align: center; padding: 1.5rem;">
                         <span class="muted">${r.status === 'ACCEPTED' ? 'Order confirmed and saved.' : r.status === 'REJECTED' ? 'Deal closed.' : 'Action controls locked until the other party responds.'}</span>
                     </div>
                 `}
@@ -1339,7 +1345,7 @@ async function renderNegotiationPage(requestId) {
                 <div class="card">
                     <h3 class="mb-4">Risk & Supplier Intelligence</h3>
                     <div class="grid grid-cols-3 mb-4">
-                        <div class="card risk-card" style="background: rgba(30, 41, 59, 0.4); padding: 0.75rem;">
+                        <div class="card risk-card" style="background: var(--bg-base); padding: 0.75rem;">
                             <span class="risk-title">Delivery Risk</span>
                             <div style="font-size: 1.35rem; font-weight: 700; color: ${r.delivery_risk >= 0.6 ? 'var(--danger)' : 'var(--warning)'}; margin: 0.35rem 0;">
                                 ${(Number(r.delivery_risk || 0) * 100).toFixed(1)}%
@@ -1347,7 +1353,7 @@ async function renderNegotiationPage(requestId) {
                             <span class="pill pill-sm ${r.delivery_risk >= 0.6 ? 'bad' : 'mid'}">${r.risk_level || 'MEDIUM'}</span>
                         </div>
 
-                        <div class="card risk-card" style="background: rgba(30, 41, 59, 0.4); padding: 0.75rem;">
+                        <div class="card risk-card" style="background: var(--bg-base); padding: 0.75rem;">
                             <span class="risk-title">Supplier Risk</span>
                             <div style="font-size: 1.35rem; font-weight: 700; color: var(--info); margin: 0.35rem 0;">
                                 ${(Number(r.supplier_risk || 0) * 100).toFixed(1)}%
@@ -1355,9 +1361,9 @@ async function renderNegotiationPage(requestId) {
                             <span class="dim">${esc(r.supplier_name)}</span>
                         </div>
 
-                        <div class="card risk-card" style="background: rgba(30, 41, 59, 0.4); padding: 0.75rem;">
+                        <div class="card risk-card" style="background: var(--bg-base); padding: 0.75rem;">
                             <span class="risk-title">Combined Risk</span>
-                            <div style="font-size: 1.35rem; font-weight: 700; color: #a855f7; margin: 0.35rem 0;">
+                            <div style="font-size: 1.35rem; font-weight: 700; color: var(--primary-dark); margin: 0.35rem 0;">
                                 ${r.combined_risk ? (Number(r.combined_risk) * 100).toFixed(1) + '%' : '—'}
                             </div>
                             <span class="pill pill-sm">${r.decision || 'NEGOTIATE'}</span>
@@ -1379,11 +1385,11 @@ async function renderNegotiationPage(requestId) {
                         <div class="ai-recommendation-chip">
                             🎯 Recommendation: <b>${data.ai_guidance.recommended_action}</b>
                         </div>
-                        <p style="font-size: 0.92rem; color: #e2e8f0; margin-bottom: 1rem;">
+                        <p style="font-size: 0.92rem; color: #172B45; margin-bottom: 1rem;">
                             ${esc(data.ai_guidance.explanation)}
                         </p>
 
-                        <div class="card" style="background: rgba(15, 23, 42, 0.7); padding: 1rem; border-color: rgba(99, 102, 241, 0.3);">
+                        <div class="card" style="background: #FFFFFF; padding: 1rem; border-color: #D6EAF8;">
                             <div class="flex-between mb-4">
                                 <span class="muted dim">AI RECOMMENDED COUNTER</span>
                                 <button class="secondary btn-sm" onclick="applyAiSuggestion(${data.ai_guidance.recommended_counter_price}, ${data.ai_guidance.recommended_delivery_days})">
@@ -1393,15 +1399,15 @@ async function renderNegotiationPage(requestId) {
                             <div class="flex gap-4">
                                 <div>
                                     <div class="dim">Price</div>
-                                    <b style="font-size: 1.15rem; color: #6ee7b7;">₹${Number(data.ai_guidance.recommended_counter_price).toFixed(2)}</b>
+                                    <b style="font-size: 1.15rem; color: #157347;">₹${Number(data.ai_guidance.recommended_counter_price).toFixed(2)}</b>
                                 </div>
                                 <div>
                                     <div class="dim">Delivery</div>
-                                    <b style="font-size: 1.15rem; color: #93c5fd;">${data.ai_guidance.recommended_delivery_days} days</b>
+                                    <b style="font-size: 1.15rem; color: #3182CE;">${data.ai_guidance.recommended_delivery_days} days</b>
                                 </div>
                                 <div>
                                     <div class="dim">Supplier Cost Floor</div>
-                                    <b style="font-size: 1.15rem; color: #fca5a5;">₹${Number(data.ai_guidance.required_price).toFixed(2)}</b>
+                                    <b style="font-size: 1.15rem; color: #B91C1C;">₹${Number(data.ai_guidance.required_price).toFixed(2)}</b>
                                 </div>
                             </div>
                         </div>
@@ -1502,10 +1508,10 @@ async function renderSupplierDashboard() {
         </div>
 
         <!-- AI Customer Opportunity Matcher -->
-        <div class="card mb-4" style="background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.9) 100%); border-color: rgba(99, 102, 241, 0.35);">
+        <div class="card mb-4" style="background: linear-gradient(135deg, #FFFFFF 0%, #EAF4FC 100%); border-color: #D6EAF8;">
             <div class="flex-between mb-3">
                 <div>
-                    <h3 style="color: #c7d2fe; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                    <h3 style="color: #12345A; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
                         <span>🤖</span> AI Customer Opportunity Matcher
                     </h3>
                     <p class="muted" style="font-size: 0.85rem;">
@@ -1520,13 +1526,13 @@ async function renderSupplierDashboard() {
             ` : `
                 <div class="grid grid-cols-2 mb-2" style="gap: 1rem;">
                     ${orderRecommendations.slice(0, 4).map(rec => `
-                        <div class="card" style="background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(255, 255, 255, 0.08); padding: 1.15rem; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div class="card" style="background: #FFFFFF; border: 1px solid #DCE7F1; padding: 1.15rem; display: flex; flex-direction: column; justify-content: space-between;">
                             <div>
                                 <div class="flex-between mb-2">
-                                    <span class="recommendation-badge" style="background: ${rec.ai_opportunity_score >= 80 ? 'rgba(16, 185, 129, 0.2)' : rec.ai_opportunity_score >= 60 ? 'rgba(245, 158, 11, 0.2)' : 'rgba(239, 68, 68, 0.2)'}; color: ${rec.ai_opportunity_score >= 80 ? '#6ee7b7' : rec.ai_opportunity_score >= 60 ? '#fcd34d' : '#fca5a5'};">
+                                    <span class="recommendation-badge" style="background: ${rec.ai_opportunity_score >= 80 ? 'rgba(21, 115, 71, 0.12)' : rec.ai_opportunity_score >= 60 ? 'rgba(180, 83, 9, 0.12)' : 'rgba(185, 28, 28, 0.12)'}; color: ${rec.ai_opportunity_score >= 80 ? '#157347' : rec.ai_opportunity_score >= 60 ? '#B45309' : '#B91C1C'};">
                                         ${esc(rec.ai_recommendation_tag || rec.badge || 'Evaluated Deal')}
                                     </span>
-                                    <b style="font-size: 1.15rem; color: #6ee7b7;">${rec.ai_opportunity_score}<span style="font-size: 0.75rem; color: var(--text-muted);">/100 Opp</span></b>
+                                    <b style="font-size: 1.15rem; color: #157347;">${rec.ai_opportunity_score}<span style="font-size: 0.75rem; color: var(--text-muted);">/100 Opp</span></b>
                                 </div>
 
                                 <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 0.25rem;">
@@ -1547,9 +1553,9 @@ async function renderSupplierDashboard() {
                                     </div>
                                 </div>
 
-                                <div style="background: rgba(30, 41, 59, 0.5); padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.82rem; margin-bottom: 0.85rem; color: #e2e8f0; line-height: 1.45;">
+                                <div style="background: #F5F9FD; border: 1px solid #DCE7F1; padding: 0.6rem 0.8rem; border-radius: 6px; font-size: 0.82rem; margin-bottom: 0.85rem; color: #172B45; line-height: 1.45;">
                                     💡 <b>AI Strategic Guidance:</b> ${esc(rec.suggested_action || 'Review parameters and respond.')}
-                                    ${rec.suggested_counter ? `<br><span style="color: #93c5fd;">Suggested Counter: ₹${Number(rec.suggested_counter.price).toFixed(2)}/unit, ${rec.suggested_counter.delivery_days} days.</span>` : ''}
+                                    ${rec.suggested_counter ? `<br><span style="color: #3182CE;">Suggested Counter: ₹${Number(rec.suggested_counter.price).toFixed(2)}/unit, ${rec.suggested_counter.delivery_days} days.</span>` : ''}
                                 </div>
                             </div>
 
@@ -1649,7 +1655,7 @@ async function renderOrdersPage() {
                                 <td>${esc(o.product_name)}</td>
                                 <td><b>${o.quantity} units</b></td>
                                 <td>₹${Number(o.unit_price || o.offered_price || 0).toFixed(2)}</td>
-                                <td style="color: #6ee7b7; font-weight: 700;">₹${(Number(o.quantity) * Number(o.unit_price || o.offered_price || 0)).toFixed(2)}</td>
+                                <td style="color: #157347; font-weight: 700;">₹${(Number(o.quantity) * Number(o.unit_price || o.offered_price || 0)).toFixed(2)}</td>
                                 <td>${o.delivery_days || '—'} days</td>
                                 <td>${esc(currentUser.role === 'SUPPLIER' ? (o.customer_company || 'Customer') : (o.supplier_name || 'Supplier'))}</td>
                                 <td><span class="pill pill-sm good">CONFIRMED</span></td>
@@ -1714,8 +1720,8 @@ async function renderAdminDashboard() {
                 <h3 class="mb-4">Negotiation Outcomes Breakdown</h3>
                 <div style="display: flex; align-items: center; justify-content: space-around; padding: 1rem;">
                     <svg width="180" height="180" viewBox="0 0 42 42">
-                        <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#334155" stroke-width="6"></circle>
-                        <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#10b981" stroke-width="6" stroke-dasharray="${Math.max(5, (data.completed_negotiations / Math.max(1, data.completed_negotiations + data.active_negotiations + data.rejected_negotiations)) * 100)} 100" stroke-dashoffset="25"></circle>
+                        <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#DCE7F1" stroke-width="6"></circle>
+                        <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#3182CE" stroke-width="6" stroke-dasharray="${Math.max(5, (data.completed_negotiations / Math.max(1, data.completed_negotiations + data.active_negotiations + data.rejected_negotiations)) * 100)} 100" stroke-dashoffset="25"></circle>
                     </svg>
                     <div style="font-size: 0.9rem; line-height: 2;">
                         <div><span class="pill pill-sm good">Accepted:</span> <b>${data.completed_negotiations}</b></div>
@@ -1735,7 +1741,7 @@ async function renderAdminDashboard() {
                                 <span><b>${esc(s.supplier_name)}</b> (${s.location})</span>
                                 <span>Rel: ${s.reliability_score}% | Risk: ${(Number(s.risk_score)*100).toFixed(0)}%</span>
                             </div>
-                            <div style="width: 100%; height: 8px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden;">
+                            <div style="width: 100%; height: 8px; background: #DCE7F1; border-radius: 4px; overflow: hidden;">
                                 <div style="width: ${s.reliability_score}%; height: 100%; background: ${Number(s.risk_score) >= 0.25 ? 'var(--warning)' : 'var(--success)'}; border-radius: 4px;"></div>
                             </div>
                         </div>
@@ -1765,7 +1771,7 @@ async function renderAdminDashboard() {
                             <tr>
                                 <td><b>${esc(s.supplier_name)}</b></td>
                                 <td>${esc(s.location)}</td>
-                                <td><b style="color: #6ee7b7;">${s.reliability_score}%</b></td>
+                                <td><b style="color: #157347;">${s.reliability_score}%</b></td>
                                 <td>${s.average_lead_time} days</td>
                                 <td>${s.capacity} units</td>
                                 <td><span class="pill pill-sm ${Number(s.risk_score) >= 0.25 ? 'bad' : 'good'}">${(Number(s.risk_score)*100).toFixed(2)}%</span></td>
@@ -2126,7 +2132,7 @@ async function renderDatasetExplorer() {
                                             <span class="pill pill-sm good">✅ ON TIME</span>
                                         `}
                                     </td>
-                                    <td style="font-weight: 700; color: #6ee7b7;">₹${Number(totalAmount).toFixed(2)}</td>
+                                    <td style="font-weight: 700; color: #157347;">₹${Number(totalAmount).toFixed(2)}</td>
                                 </tr>
                             `;
                         }).join('')}
@@ -2249,7 +2255,7 @@ async function renderAdvancedAnalytics() {
         </div>
 
         <!-- Filter Control Bar -->
-        <div class="card mb-4" style="background: rgba(30, 41, 59, 0.45); border-color: rgba(99, 102, 241, 0.25);">
+        <div class="card mb-4" style="background: var(--bg-surface); border-color: #D6EAF8;">
             <div class="grid grid-cols-4" style="gap: 1rem; align-items: flex-end;">
                 <div class="form-group" style="margin-bottom: 0;">
                     <label>Category Filter</label>
@@ -2351,19 +2357,19 @@ async function renderAdvancedAnalytics() {
             <div class="card">
                 <h3 class="mb-4">🛡️ ML Delivery Risk Distribution</h3>
                 <div class="grid grid-cols-3 mb-4" style="text-align: center;">
-                    <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 8px; padding: 1rem;">
+                    <div style="background: rgba(21, 115, 71, 0.08); border: 1px solid rgba(21, 115, 71, 0.3); border-radius: 8px; padding: 1rem;">
                         <span class="dim">LOW RISK</span>
-                        <div style="font-size: 1.5rem; font-weight: 700; color: #6ee7b7; margin: 0.35rem 0;">${lowRisk.toLocaleString()}</div>
+                        <div style="font-size: 1.5rem; font-weight: 700; color: #157347; margin: 0.35rem 0;">${lowRisk.toLocaleString()}</div>
                         <span class="dim">${lowRiskPct}%</span>
                     </div>
-                    <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.25); border-radius: 8px; padding: 1rem;">
+                    <div style="background: rgba(180, 83, 9, 0.08); border: 1px solid rgba(180, 83, 9, 0.3); border-radius: 8px; padding: 1rem;">
                         <span class="dim">MEDIUM RISK</span>
-                        <div style="font-size: 1.5rem; font-weight: 700; color: #fcd34d; margin: 0.35rem 0;">${medRisk.toLocaleString()}</div>
+                        <div style="font-size: 1.5rem; font-weight: 700; color: #B45309; margin: 0.35rem 0;">${medRisk.toLocaleString()}</div>
                         <span class="dim">${medRiskPct}%</span>
                     </div>
-                    <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.25); border-radius: 8px; padding: 1rem;">
+                    <div style="background: rgba(185, 28, 28, 0.08); border: 1px solid rgba(185, 28, 28, 0.3); border-radius: 8px; padding: 1rem;">
                         <span class="dim">HIGH RISK</span>
-                        <div style="font-size: 1.5rem; font-weight: 700; color: #fca5a5; margin: 0.35rem 0;">${highRisk.toLocaleString()}</div>
+                        <div style="font-size: 1.5rem; font-weight: 700; color: #B91C1C; margin: 0.35rem 0;">${highRisk.toLocaleString()}</div>
                         <span class="dim">${highRiskPct}%</span>
                     </div>
                 </div>
@@ -2400,8 +2406,8 @@ async function renderAdvancedAnalytics() {
                                     <tr>
                                         <td><b>${esc(modeName)}</b></td>
                                         <td>${total.toLocaleString()}</td>
-                                        <td style="color: #6ee7b7;">${onTime.toLocaleString()}</td>
-                                        <td style="color: #fca5a5;">${late.toLocaleString()}</td>
+                                        <td style="color: #157347; font-weight: 600;">${onTime.toLocaleString()}</td>
+                                        <td style="color: #B91C1C; font-weight: 600;">${late.toLocaleString()}</td>
                                         <td>
                                             <span class="pill pill-sm ${lr > 50 ? 'bad' : lr > 30 ? 'mid' : 'good'}">
                                                 ${lr.toFixed(1)}%
@@ -2501,7 +2507,7 @@ async function renderAdvancedAnalytics() {
                                     <tr>
                                         <td><b>${esc(catName)}</b></td>
                                         <td>${orders.toLocaleString()}</td>
-                                        <td style="color: #6ee7b7; font-weight: 600;">₹${rev.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
+                                        <td style="color: #157347; font-weight: 600;">₹${rev.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
                                         <td><span class="pill pill-sm ${clate > 50 ? 'bad' : 'good'}">${clate.toFixed(1)}%</span></td>
                                     </tr>
                                 `;
@@ -2521,15 +2527,15 @@ async function renderAdvancedAnalytics() {
                     </div>
                     <div class="case-metric-box">
                         <span class="dim">Agreements Finalized</span><br>
-                        <b style="font-size: 1.25rem; color: #6ee7b7;">${(tele.accepted ?? tele.accepted_negotiations ?? 0).toLocaleString()}</b>
+                        <b style="font-size: 1.25rem; color: #157347;">${(tele.accepted ?? tele.accepted_negotiations ?? 0).toLocaleString()}</b>
                     </div>
                     <div class="case-metric-box">
                         <span class="dim">Active Bargaining</span><br>
-                        <b style="font-size: 1.25rem; color: #fcd34d;">${(tele.negotiating ?? 0).toLocaleString()}</b>
+                        <b style="font-size: 1.25rem; color: #B45309;">${(tele.negotiating ?? 0).toLocaleString()}</b>
                     </div>
                     <div class="case-metric-box">
                         <span class="dim">Avg Cost Savings</span><br>
-                        <b style="font-size: 1.25rem; color: #a5b4fc;">${tele.avg_margin_improvement || '8.4%'}</b>
+                        <b style="font-size: 1.25rem; color: #3182CE;">${tele.avg_margin_improvement || '8.4%'}</b>
                     </div>
                 </div>
 
@@ -2641,9 +2647,9 @@ async function renderGraphicalAnalysis() {
     $('#main-content').innerHTML = `
         <div class="flex-between mb-4">
             <div>
-                <div class="inline-flex items-center gap-2 mb-1" style="display: inline-flex; align-items: center; background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.4); padding: 0.25rem 0.8rem; border-radius: 9999px;">
+                <div class="inline-flex items-center gap-2 mb-1" style="display: inline-flex; align-items: center; background: #EAF4FC; border: 1px solid #D6EAF8; padding: 0.25rem 0.8rem; border-radius: 9999px;">
                     <span class="live-pulse-dot"></span>
-                    <span style="font-size: 0.75rem; font-weight: 800; color: #c7d2fe; text-transform: uppercase; letter-spacing: 0.06em;">EXECUTIVE VISUAL INTELLIGENCE</span>
+                    <span style="font-size: 0.75rem; font-weight: 800; color: #12345A; text-transform: uppercase; letter-spacing: 0.06em;">EXECUTIVE VISUAL INTELLIGENCE</span>
                 </div>
                 <h1 style="margin: 0; font-size: 2rem; font-weight: 800;">Graphical Analysis: Orders & Supplier Performance</h1>
                 <p class="muted" style="margin-top: 0.25rem;">Multi-dimensional correlation across 180,519 historical orders, carrier transit delays, and 100 evaluated suppliers.</p>
@@ -2656,8 +2662,8 @@ async function renderGraphicalAnalysis() {
         </div>
 
         <div class="card mb-4" style="text-align: center; padding: 3.5rem;">
-            <div class="spinner mb-3" style="margin: 0 auto 1.25rem auto; width: 36px; height: 36px; border: 3px solid rgba(99, 102, 241, 0.2); border-top-color: var(--primary); border-radius: 50%; animation: spin 1s linear infinite;"></div>
-            <div style="font-size: 1.2rem; font-weight: 800; color: #f8fafc;">Compiling Graphical Analytics & Multi-Agent Telemetry…</div>
+            <div class="spinner mb-3" style="margin: 0 auto 1.25rem auto; width: 36px; height: 36px; border: 3px solid #D6EAF8; border-top-color: var(--primary-accent); border-radius: 50%; animation: spin 1s linear infinite;"></div>
+            <div style="font-size: 1.2rem; font-weight: 800; color: #12345A;">Compiling Graphical Analytics & Multi-Agent Telemetry…</div>
             <div class="muted" style="font-size: 0.88rem; margin-top: 0.35rem;">Filtering 180,519 DataCo industrial orders and computing 100-supplier intelligence matrices.</div>
         </div>
     `;
@@ -2734,9 +2740,9 @@ async function renderGraphicalAnalysis() {
             <!-- Page Header -->
             <div class="flex-between mb-4">
                 <div>
-                    <div class="inline-flex items-center gap-2 mb-1" style="display: inline-flex; align-items: center; background: rgba(99, 102, 241, 0.15); border: 1px solid rgba(99, 102, 241, 0.4); padding: 0.25rem 0.85rem; border-radius: 9999px;">
+                    <div class="inline-flex items-center gap-2 mb-1" style="display: inline-flex; align-items: center; background: #EAF4FC; border: 1px solid #D6EAF8; padding: 0.25rem 0.85rem; border-radius: 9999px;">
                         <span class="live-pulse-dot"></span>
-                        <span style="font-size: 0.75rem; font-weight: 800; color: #c7d2fe; text-transform: uppercase; letter-spacing: 0.06em;">EXECUTIVE VISUAL INTELLIGENCE</span>
+                        <span style="font-size: 0.75rem; font-weight: 800; color: #12345A; text-transform: uppercase; letter-spacing: 0.06em;">EXECUTIVE VISUAL INTELLIGENCE</span>
                     </div>
                     <h1 style="margin: 0; font-size: 2rem; font-weight: 800; letter-spacing: -0.02em;">Graphical Analysis: Orders & Supplier Performance</h1>
                     <p class="muted" style="margin-top: 0.25rem;">Multi-dimensional correlation across 180,519 historical orders, carrier transit delays, and 100 evaluated suppliers.</p>
@@ -2748,10 +2754,10 @@ async function renderGraphicalAnalysis() {
                 </div>
             </div>
 
-            <!-- Dynamic Filter Control Bar (Glassmorphic Control Deck) -->
-            <div class="card mb-4" style="background: linear-gradient(145deg, rgba(22, 32, 54, 0.65) 0%, rgba(15, 23, 42, 0.85) 100%); border-color: rgba(99, 102, 241, 0.3);">
+            <!-- Dynamic Filter Control Bar (Corporate Blue Control Deck) -->
+            <div class="card mb-4" style="background: linear-gradient(145deg, #FFFFFF 0%, #EAF4FC 100%); border-color: #D6EAF8;">
                 <div class="flex-between mb-3">
-                    <span style="font-size: 0.82rem; font-weight: 800; color: #a5b4fc; text-transform: uppercase; letter-spacing: 0.06em;">
+                    <span style="font-size: 0.82rem; font-weight: 800; color: #12345A; text-transform: uppercase; letter-spacing: 0.06em;">
                         🎛️ Interactive Multi-Dimensional Filter Controls
                     </span>
                     <span class="pill pill-sm ${activeFilterCount > 0 ? 'good' : 'mid'}">
@@ -2818,7 +2824,7 @@ async function renderGraphicalAnalysis() {
                 </div>
 
                 <!-- Instant Search & Quick Filter Preset Chips -->
-                <div class="flex items-center gap-3 mt-3 pt-3" style="border-top: 1px solid rgba(255, 255, 255, 0.08); flex-wrap: wrap;">
+                <div class="flex items-center gap-3 mt-3 pt-3" style="border-top: 1px solid var(--border); flex-wrap: wrap;">
                     <div style="flex: 1; min-width: 280px; position: relative;">
                         <input id="vf-search" type="text" placeholder="🔍 Filter suppliers by name or city (e.g., Larsen, Hazira, Pune, Alpha)..." 
                                value="${esc(visualFilters.search)}" 
@@ -2846,7 +2852,7 @@ async function renderGraphicalAnalysis() {
                     </div>
 
                     <span class="muted" style="font-size: 0.8rem; margin-left: auto;">
-                        Suppliers in View: <b style="color: #f8fafc;">${displaySuppliers.length}</b> / ${allSuppliers.length}
+                        Suppliers in View: <b style="color: #12345A;">${displaySuppliers.length}</b> / ${allSuppliers.length}
                     </span>
                 </div>
             </div>
@@ -2881,7 +2887,7 @@ async function renderGraphicalAnalysis() {
                         <span>On-Time Fulfillment Rate</span>
                         <span>🎯</span>
                     </div>
-                    <div class="kpi-value" style="color: ${Number(onTimeRate) > 50 ? '#6ee7b7' : '#fca5a5'};">${onTimeRate}%</div>
+                    <div class="kpi-value" style="color: ${Number(onTimeRate) > 50 ? '#157347' : '#B91C1C'};">${onTimeRate}%</div>
                     <div class="kpi-subtext">
                         <span>Benchmark standard: 85%</span>
                     </div>
@@ -2914,7 +2920,7 @@ async function renderGraphicalAnalysis() {
                         <span>Negotiation Win Rate</span>
                         <span>🤝</span>
                     </div>
-                    <div class="kpi-value" style="color: #c4b5fd;">${data.negotiation_telemetry?.consensus_rate_pct || '78.2'}%</div>
+                    <div class="kpi-value" style="color: #3182CE;">${data.negotiation_telemetry?.consensus_rate_pct || '78.2'}%</div>
                     <div class="kpi-subtext">
                         <span>Avg ${data.negotiation_telemetry?.avg_rounds_to_agreement || 2.4} rounds</span>
                     </div>
@@ -3098,8 +3104,8 @@ async function renderGraphicalAnalysis() {
                                         <td>📍 ${esc(s.location || 'Global')}</td>
                                         <td>
                                             <div class="flex items-center gap-2">
-                                                <div style="width: 55px; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden;">
-                                                    <div style="width: ${rel}%; height: 100%; background: ${rel > 92 ? '#10b981' : rel > 82 ? '#f59e0b' : '#ef4444'};"></div>
+                                                <div style="width: 55px; height: 6px; background: #DCE7F1; border-radius: 3px; overflow: hidden;">
+                                                    <div style="width: ${rel}%; height: 100%; background: ${rel > 92 ? '#157347' : rel > 82 ? '#B45309' : '#B91C1C'};"></div>
                                                 </div>
                                                 <span style="font-weight: 700;">${rel.toFixed(1)}%</span>
                                             </div>
@@ -3175,9 +3181,9 @@ function _doInitVisualChartsRender(anData, suppliersList) {
 
     destroyActiveCharts();
 
-    // Chart.js dark-mode defaults
-    Chart.defaults.color = '#94a3b8';
-    Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.08)';
+    // Chart.js corporate blue light-theme defaults
+    Chart.defaults.color = '#64748B';
+    Chart.defaults.borderColor = '#DCE7F1';
     Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
 
     // 1. Chart 1: Orders Volume & Sales Revenue Trend (Dual Axis)
@@ -3214,8 +3220,8 @@ function _doInitVisualChartsRender(anData, suppliersList) {
                         type: 'bar',
                         label: 'Orders Processed',
                         data: orderCounts,
-                        backgroundColor: 'rgba(99, 102, 241, 0.45)',
-                        borderColor: '#6366f1',
+                        backgroundColor: 'rgba(49, 130, 206, 0.72)',
+                        borderColor: '#12345A',
                         borderWidth: 1.5,
                         borderRadius: 4,
                         yAxisID: 'y'
@@ -3224,12 +3230,12 @@ function _doInitVisualChartsRender(anData, suppliersList) {
                         type: 'line',
                         label: 'Gross Sales (₹)',
                         data: salesAmounts,
-                        borderColor: '#10b981',
-                        backgroundColor: 'rgba(16, 185, 129, 0.12)',
+                        borderColor: '#12345A',
+                        backgroundColor: 'rgba(18, 52, 90, 0.10)',
                         borderWidth: 2.5,
                         tension: 0.35,
                         fill: true,
-                        pointBackgroundColor: '#10b981',
+                        pointBackgroundColor: '#3182CE',
                         pointRadius: 3,
                         pointHoverRadius: 6,
                         yAxisID: 'y1'
@@ -3241,10 +3247,12 @@ function _doInitVisualChartsRender(anData, suppliersList) {
                 maintainAspectRatio: false,
                 interaction: { mode: 'index', intersect: false },
                 plugins: {
-                    legend: { labels: { color: '#cbd5e1', font: { family: 'Inter', size: 12 } } },
+                    legend: { labels: { color: '#172B45', font: { family: 'Inter', size: 12 } } },
                     tooltip: {
-                        backgroundColor: 'rgba(15, 23, 42, 0.95)',
-                        borderColor: 'rgba(255, 255, 255, 0.15)',
+                        backgroundColor: '#0B2545',
+                        borderColor: '#5BA4E5',
+                        titleColor: '#D6EAF8',
+                        bodyColor: '#FFFFFF',
                         borderWidth: 1,
                         callbacks: {
                             label: function(c) {
@@ -3255,14 +3263,14 @@ function _doInitVisualChartsRender(anData, suppliersList) {
                     }
                 },
                 scales: {
-                    x: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#94a3b8' } },
+                    x: { grid: { color: 'rgba(18, 52, 90, 0.08)' }, ticks: { color: '#64748B' } },
                     y: {
                         type: 'linear',
                         display: true,
                         position: 'left',
-                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
-                        ticks: { color: '#94a3b8' },
-                        title: { display: true, text: 'Order Count', color: '#818cf8' }
+                        grid: { color: 'rgba(18, 52, 90, 0.08)' },
+                        ticks: { color: '#64748B' },
+                        title: { display: true, text: 'Order Count', color: '#3182CE' }
                     },
                     y1: {
                         type: 'linear',
@@ -3270,10 +3278,10 @@ function _doInitVisualChartsRender(anData, suppliersList) {
                         position: 'right',
                         grid: { drawOnChartArea: false },
                         ticks: {
-                            color: '#94a3b8',
+                            color: '#64748B',
                             callback: val => '₹' + (val >= 1000000 ? (val / 1000000).toFixed(1) + 'M' : (val / 1000).toFixed(0) + 'k')
                         },
-                        title: { display: true, text: 'Revenue (₹)', color: '#34d399' }
+                        title: { display: true, text: 'Revenue (₹)', color: '#12345A' }
                     }
                 }
             }
@@ -3294,9 +3302,9 @@ function _doInitVisualChartsRender(anData, suppliersList) {
                 datasets: [{
                     data: values,
                     backgroundColor: [
-                        '#10b981', '#06b6d4', '#3b82f6', '#f43f5e', '#f59e0b', '#8b5cf6', '#ec4899'
+                        '#12345A', '#3182CE', '#5BA4E5', '#B91C1C', '#B45309', '#157347', '#64748B'
                     ],
-                    borderColor: '#0f172a',
+                    borderColor: '#FFFFFF',
                     borderWidth: 2,
                     hoverOffset: 6
                 }]
@@ -3306,9 +3314,13 @@ function _doInitVisualChartsRender(anData, suppliersList) {
                 maintainAspectRatio: false,
                 cutout: '66%',
                 plugins: {
-                    legend: { position: 'bottom', labels: { color: '#cbd5e1', padding: 12, font: { family: 'Inter', size: 11 } } },
+                    legend: { position: 'bottom', labels: { color: '#172B45', padding: 12, font: { family: 'Inter', size: 11 } } },
                     tooltip: {
-                        backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                        backgroundColor: '#0B2545',
+                        borderColor: '#5BA4E5',
+                        titleColor: '#D6EAF8',
+                        bodyColor: '#FFFFFF',
+                        borderWidth: 1,
                         callbacks: {
                             label: function(c) {
                                 const total = c.dataset.data.reduce((a, b) => a + b, 0);
@@ -3340,16 +3352,16 @@ function _doInitVisualChartsRender(anData, suppliersList) {
                     {
                         label: 'Scheduled Carrier Days',
                         data: modes.map(m => Number(m.avg_scheduled_days || 0)),
-                        backgroundColor: 'rgba(99, 102, 241, 0.7)',
-                        borderColor: '#6366f1',
+                        backgroundColor: 'rgba(91, 164, 229, 0.8)',
+                        borderColor: '#3182CE',
                         borderWidth: 1,
                         borderRadius: 4
                     },
                     {
                         label: 'Actual Real Transit Days',
                         data: modes.map(m => Number(m.avg_real_days || 0)),
-                        backgroundColor: 'rgba(244, 63, 94, 0.7)',
-                        borderColor: '#f43f5e',
+                        backgroundColor: 'rgba(18, 52, 90, 0.85)',
+                        borderColor: '#0B2545',
                         borderWidth: 1,
                         borderRadius: 4
                     }
@@ -3359,15 +3371,15 @@ function _doInitVisualChartsRender(anData, suppliersList) {
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
-                    legend: { labels: { color: '#cbd5e1' } },
-                    tooltip: { backgroundColor: 'rgba(15, 23, 42, 0.95)' }
+                    legend: { labels: { color: '#172B45' } },
+                    tooltip: { backgroundColor: '#0B2545', borderColor: '#5BA4E5', titleColor: '#D6EAF8', bodyColor: '#FFFFFF', borderWidth: 1 }
                 },
                 scales: {
-                    x: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, ticks: { color: '#94a3b8' } },
+                    x: { grid: { color: 'rgba(18, 52, 90, 0.08)' }, ticks: { color: '#64748B' } },
                     y: {
-                        title: { display: true, text: 'Elapsed Days', color: '#94a3b8' },
-                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
-                        ticks: { color: '#94a3b8' }
+                        title: { display: true, text: 'Elapsed Days', color: '#64748B' },
+                        grid: { color: 'rgba(18, 52, 90, 0.08)' },
+                        ticks: { color: '#64748B' }
                     }
                 }
             }
@@ -3388,7 +3400,7 @@ function _doInitVisualChartsRender(anData, suppliersList) {
 
         const catColors = cats.map(c => {
             const lr = Number(c.late_rate || 50);
-            return lr > 55 ? 'rgba(244, 63, 94, 0.75)' : lr > 53 ? 'rgba(245, 158, 11, 0.75)' : 'rgba(16, 185, 129, 0.75)';
+            return lr > 55 ? 'rgba(185, 28, 28, 0.78)' : lr > 53 ? 'rgba(49, 130, 206, 0.85)' : 'rgba(18, 52, 90, 0.85)';
         });
 
         activeChartInstances.categories = new Chart(ctx4, {
@@ -3409,7 +3421,11 @@ function _doInitVisualChartsRender(anData, suppliersList) {
                 plugins: {
                     legend: { display: false },
                     tooltip: {
-                        backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                        backgroundColor: '#0B2545',
+                        borderColor: '#5BA4E5',
+                        titleColor: '#D6EAF8',
+                        bodyColor: '#FFFFFF',
+                        borderWidth: 1,
                         callbacks: {
                             label: c => 'Total Sales: ₹' + Number(c.raw).toLocaleString() + ' (Late Risk: ' + (cats[c.dataIndex].late_rate || 0) + '%)'
                         }
@@ -3418,12 +3434,12 @@ function _doInitVisualChartsRender(anData, suppliersList) {
                 scales: {
                     x: {
                         ticks: {
-                            color: '#94a3b8',
+                            color: '#64748B',
                             callback: val => '₹' + (val >= 1000000 ? (val / 1000000).toFixed(1) + 'M' : (val / 1000).toFixed(0) + 'k')
                         },
-                        grid: { color: 'rgba(255, 255, 255, 0.05)' }
+                        grid: { color: 'rgba(18, 52, 90, 0.08)' }
                     },
-                    y: { ticks: { color: '#f8fafc', font: { weight: 'bold' } }, grid: { display: false } }
+                    y: { ticks: { color: '#172B45', font: { weight: 'bold' } }, grid: { display: false } }
                 }
             }
         });
@@ -3452,9 +3468,9 @@ function _doInitVisualChartsRender(anData, suppliersList) {
         });
 
         const bubbleColors = bubbleData.map(d => {
-            if (d.risk <= 0.10) return 'rgba(16, 185, 129, 0.7)'; // Emerald
-            if (d.risk <= 0.25) return 'rgba(245, 158, 11, 0.7)'; // Amber
-            return 'rgba(244, 63, 94, 0.7)'; // Rose
+            if (d.risk <= 0.10) return 'rgba(21, 115, 71, 0.72)';
+            if (d.risk <= 0.25) return 'rgba(49, 130, 206, 0.78)';
+            return 'rgba(185, 28, 28, 0.72)';
         });
 
         activeChartInstances.matrix = new Chart(ctx5, {
@@ -3464,7 +3480,7 @@ function _doInitVisualChartsRender(anData, suppliersList) {
                     label: 'Evaluated Suppliers',
                     data: bubbleData,
                     backgroundColor: bubbleColors,
-                    borderColor: 'rgba(255, 255, 255, 0.2)',
+                    borderColor: 'rgba(18, 52, 90, 0.28)',
                     borderWidth: 1
                 }]
             },
@@ -3474,8 +3490,10 @@ function _doInitVisualChartsRender(anData, suppliersList) {
                 plugins: {
                     legend: { display: false },
                     tooltip: {
-                        backgroundColor: 'rgba(15, 23, 42, 0.95)',
-                        borderColor: 'rgba(99, 102, 241, 0.4)',
+                        backgroundColor: '#0B2545',
+                        borderColor: '#5BA4E5',
+                        titleColor: '#D6EAF8',
+                        bodyColor: '#FFFFFF',
                         borderWidth: 1,
                         callbacks: {
                             title: items => items[0].raw.name + ' (' + items[0].raw.location + ')',
@@ -3490,16 +3508,16 @@ function _doInitVisualChartsRender(anData, suppliersList) {
                 },
                 scales: {
                     x: {
-                        title: { display: true, text: 'Average Lead Time (Days) → Shorter is Left', color: '#94a3b8' },
-                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
-                        ticks: { color: '#94a3b8' }
+                        title: { display: true, text: 'Average Lead Time (Days) → Shorter is Left', color: '#64748B' },
+                        grid: { color: 'rgba(18, 52, 90, 0.08)' },
+                        ticks: { color: '#64748B' }
                     },
                     y: {
-                        title: { display: true, text: 'Reliability Score (%) → Higher is Superior', color: '#94a3b8' },
+                        title: { display: true, text: 'Reliability Score (%) → Higher is Superior', color: '#64748B' },
                         min: 65,
                         max: 100,
-                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
-                        ticks: { color: '#94a3b8' }
+                        grid: { color: 'rgba(18, 52, 90, 0.08)' },
+                        ticks: { color: '#64748B' }
                     }
                 }
             }
@@ -3526,16 +3544,16 @@ function _doInitVisualChartsRender(anData, suppliersList) {
                 datasets: [{
                     data: clusterCounts,
                     backgroundColor: [
-                        'rgba(99, 102, 241, 0.7)',
-                        'rgba(6, 182, 212, 0.7)',
-                        'rgba(16, 185, 129, 0.7)',
-                        'rgba(245, 158, 11, 0.7)',
-                        'rgba(236, 72, 153, 0.7)',
-                        'rgba(139, 92, 246, 0.7)',
-                        'rgba(59, 130, 246, 0.7)',
-                        'rgba(20, 184, 166, 0.7)'
+                        'rgba(18, 52, 90, 0.82)',
+                        'rgba(49, 130, 206, 0.78)',
+                        'rgba(91, 164, 229, 0.78)',
+                        'rgba(11, 37, 69, 0.75)',
+                        'rgba(21, 115, 71, 0.72)',
+                        'rgba(100, 116, 139, 0.72)',
+                        'rgba(180, 83, 9, 0.72)',
+                        'rgba(214, 234, 248, 0.9)'
                     ],
-                    borderColor: '#0f172a',
+                    borderColor: '#FFFFFF',
                     borderWidth: 1.5
                 }]
             },
@@ -3543,16 +3561,20 @@ function _doInitVisualChartsRender(anData, suppliersList) {
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
-                    legend: { position: 'right', labels: { color: '#cbd5e1', font: { family: 'Inter', size: 11 } } },
+                    legend: { position: 'right', labels: { color: '#172B45', font: { family: 'Inter', size: 11 } } },
                     tooltip: {
-                        backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                        backgroundColor: '#0B2545',
+                        borderColor: '#5BA4E5',
+                        titleColor: '#D6EAF8',
+                        bodyColor: '#FFFFFF',
+                        borderWidth: 1,
                         callbacks: {
                             label: c => ' ' + c.label + ': ' + c.raw + ' active suppliers'
                         }
                     }
                 },
                 scales: {
-                    r: { grid: { color: 'rgba(255, 255, 255, 0.08)' }, ticks: { display: false } }
+                    r: { grid: { color: 'rgba(18, 52, 90, 0.1)' }, ticks: { display: false } }
                 }
             }
         });
@@ -3569,8 +3591,8 @@ function _doInitVisualChartsRender(anData, suppliersList) {
                 datasets: [{
                     label: 'Reliability Score (%)',
                     data: top10.map(s => Number(s.reliability || s.reliability_score || 0)),
-                    backgroundColor: 'rgba(16, 185, 129, 0.75)',
-                    borderColor: '#10b981',
+                    backgroundColor: 'rgba(49, 130, 206, 0.82)',
+                    borderColor: '#12345A',
                     borderWidth: 1,
                     borderRadius: 4
                 }]
@@ -3582,15 +3604,19 @@ function _doInitVisualChartsRender(anData, suppliersList) {
                 plugins: {
                     legend: { display: false },
                     tooltip: {
-                        backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                        backgroundColor: '#0B2545',
+                        borderColor: '#5BA4E5',
+                        titleColor: '#D6EAF8',
+                        bodyColor: '#FFFFFF',
+                        borderWidth: 1,
                         callbacks: {
                             label: c => ' Reliability: ' + Number(c.raw).toFixed(1) + '% (Lead Time: ' + (top10[c.dataIndex].lead_time || top10[c.dataIndex].average_lead_time) + 'd)'
                         }
                     }
                 },
                 scales: {
-                    x: { min: 80, max: 100, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255, 255, 255, 0.05)' } },
-                    y: { ticks: { color: '#f8fafc', font: { size: 11, weight: 'bold' } }, grid: { display: false } }
+                    x: { min: 80, max: 100, ticks: { color: '#64748B' }, grid: { color: 'rgba(18, 52, 90, 0.08)' } },
+                    y: { ticks: { color: '#172B45', font: { size: 11, weight: 'bold' } }, grid: { display: false } }
                 }
             }
         });
@@ -3609,8 +3635,8 @@ function _doInitVisualChartsRender(anData, suppliersList) {
                 labels: ['Tier 1 Elite (<10% Risk)', 'Tier 2 Standard (10-25%)', 'Tier 3 Elevated (>25%)'],
                 datasets: [{
                     data: [tier1, tier2, tier3],
-                    backgroundColor: ['#10b981', '#f59e0b', '#f43f5e'],
-                    borderColor: '#0f172a',
+                    backgroundColor: ['#12345A', '#3182CE', '#B91C1C'],
+                    borderColor: '#FFFFFF',
                     borderWidth: 2,
                     hoverOffset: 6
                 }]
@@ -3620,9 +3646,13 @@ function _doInitVisualChartsRender(anData, suppliersList) {
                 maintainAspectRatio: false,
                 cutout: '62%',
                 plugins: {
-                    legend: { position: 'bottom', labels: { color: '#cbd5e1', padding: 12, font: { family: 'Inter', size: 11 } } },
+                    legend: { position: 'bottom', labels: { color: '#172B45', padding: 12, font: { family: 'Inter', size: 11 } } },
                     tooltip: {
-                        backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                        backgroundColor: '#0B2545',
+                        borderColor: '#5BA4E5',
+                        titleColor: '#D6EAF8',
+                        bodyColor: '#FFFFFF',
+                        borderWidth: 1,
                         callbacks: {
                             label: c => ' ' + c.label + ': ' + c.raw + ' suppliers (' + ((c.raw / Math.max(1, suppliersList.length)) * 100).toFixed(0) + '%)'
                         }
@@ -3719,19 +3749,19 @@ async function renderCaseStudies() {
                             </span>
                         </div>
                         
-                        <h3 style="margin-bottom: 0.5rem; font-size: 1.15rem; color: #f8fafc;">
+                        <h3 style="margin-bottom: 0.5rem; font-size: 1.15rem; color: #12345A;">
                             <b>${cs.id}:</b> ${esc(cs.title)}
                         </h3>
 
-                        <div style="margin-bottom: 1rem; font-size: 0.86rem; color: #94a3b8; line-height: 1.5;">
+                        <div style="margin-bottom: 1rem; font-size: 0.86rem; color: #64748B; line-height: 1.5;">
                             <b>Context:</b> ${esc(cs.context)}
                         </div>
 
-                        <div style="background: rgba(239, 68, 68, 0.08); border-left: 3px solid #ef4444; padding: 0.65rem 0.85rem; border-radius: 4px; margin-bottom: 1rem; font-size: 0.84rem; color: #fca5a5;">
+                        <div style="background: rgba(185, 28, 28, 0.06); border-left: 3px solid #B91C1C; padding: 0.65rem 0.85rem; border-radius: 4px; margin-bottom: 1rem; font-size: 0.84rem; color: #991B1B;">
                             <b>Dilemma:</b> ${esc(cs.dilemma)}
                         </div>
 
-                        <div style="background: rgba(16, 185, 129, 0.08); border-left: 3px solid #10b981; padding: 0.65rem 0.85rem; border-radius: 4px; margin-bottom: 1.25rem; font-size: 0.84rem; color: #6ee7b7;">
+                        <div style="background: rgba(21, 115, 71, 0.06); border-left: 3px solid #157347; padding: 0.65rem 0.85rem; border-radius: 4px; margin-bottom: 1.25rem; font-size: 0.84rem; color: #157347;">
                             <b>Multi-Agent AI Resolution:</b> ${esc(cs.ai_solution)}
                         </div>
 
@@ -3739,7 +3769,7 @@ async function renderCaseStudies() {
                             ${Object.entries(cs.kpis || {}).map(([key, val]) => `
                                 <div class="case-metric-box">
                                     <span class="dim" style="font-size: 0.72rem; text-transform: uppercase;">${esc(key.replace(/_/g, ' '))}</span><br>
-                                    <b style="color: #c7d2fe;">${esc(val)}</b>
+                                    <b style="color: #3182CE;">${esc(val)}</b>
                                 </div>
                             `).join('')}
                         </div>
